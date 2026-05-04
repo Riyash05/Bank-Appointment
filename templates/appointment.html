@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Appointment</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+}
+
+.container {
+    width: 400px;
+    margin: 100px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+select, input {
+    width: 90%;
+    padding: 8px;
+    margin: 10px;
+}
+
+button {
+    padding: 10px;
+    width: 95%;
+    background: #007bff;
+    color: white;
+    border: none;
+}
+
+a {
+    text-decoration: none;
+    color: red;
+    margin: 10px;
+    display: inline-block;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>📅 Book Appointment</h2>
+
+<!-- ✅ FORM CONNECTED TO FLASK -->
+<form action="/book" method="POST">
+
+<select name="role" id="role" onchange="loadSlots()" required>
+    <option value="">Select Role</option>
+    <option value="Manager">Manager</option>
+    <option value="Loan Officer">Loan Officer</option>
+    <option value="Cashier">Cashier</option>
+</select>
+
+<select name="time" id="time" required>
+    <option>Select role first</option>
+</select>
+
+<input type="date" name="date" id="date" required>
+
+<button type="submit">Book</button>
+
+</form>
+
+<br><br>
+
+<a href="/cancel">Cancel Appointment</a> |
+<a href="/dashboard">📊 View Dashboard</a>
+
+</div>
+
+<script>
+
+// ONLY FOR TIME SLOT (NO STORAGE HERE)
+function loadSlots(){
+
+    let role = document.getElementById("role").value;
+    let timeSelect = document.getElementById("time");
+
+    timeSelect.innerHTML = "";
+
+    let start = 10 * 60;
+    let end;
+
+    if(role == "Manager") end = 12 * 60;
+    else if(role == "Loan Officer") end = 15 * 60;
+    else if(role == "Cashier") end = 17 * 60;
+    else return;
+
+    let lunchStart = 12 * 60;
+    let lunchEnd = 13 * 60;
+
+    for(let t = start; t < end; t += 20){
+
+        if(t >= lunchStart && t < lunchEnd) continue;
+
+        let h = Math.floor(t / 60);
+        let m = t % 60;
+
+        let h2 = Math.floor((t + 20) / 60);
+        let m2 = (t + 20) % 60;
+
+        let slot =
+            (h<10?"0":"")+h+":"+(m<10?"0":"")+m +
+            " - " +
+            (h2<10?"0":"")+h2+":"+(m2<10?"0":"")+m2;
+
+        let option = document.createElement("option");
+        option.value = slot;
+        option.text = slot;
+
+        timeSelect.appendChild(option);
+    }
+}
+
+</script>
+
+</body>
+</html>

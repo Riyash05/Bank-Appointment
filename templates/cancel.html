@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cancel Appointment</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+}
+
+.container {
+    width: 400px;
+    margin: 100px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+select, button {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+}
+
+button {
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    display: block;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>❌ Cancel Appointment</h2>
+
+<!-- ✅ FLASK FORM -->
+<form method="POST">
+
+<select name="index" required>
+    <option value="">Select Appointment</option>
+
+    {% for row in data %}
+    <option value="{{ loop.index0 }}">
+        {{ row[0] }} | {{ row[3] }} | {{ row[4] }} | {{ row[5] }}
+    </option>
+    {% endfor %}
+
+</select>
+
+<button type="submit">Cancel Appointment</button>
+
+</form>
+
+
+
+</div>
+
+</body>
+</html>

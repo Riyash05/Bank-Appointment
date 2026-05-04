@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Login</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+        }
+
+        .box {
+            width: 350px;
+            margin: 80px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>👤 User Details</h2>
+
+    <form action="/login" method="post">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Mobile:</label>
+        <input type="text" name="mobile" required>
+
+        <button type="submit">Next</button>
+    </form>
+</div>
+
+</body>
+</html>
